@@ -2111,3 +2111,59 @@ h1, h2, h3, h4 {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* --- SECTION CONTACT (ACCUEIL) --- */
+#contact {
+    scroll-margin-top: 110px; /* Évite que le titre passe sous le header fixe */
+}
+
+.contact-card {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+    padding: 2.2rem 1.5rem;
+    background: rgba(0, 10, 20, 0.35);
+    border: 1.5px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+}
+
+.contact-icon {
+    font-size: 2.6rem;
+    filter: drop-shadow(0 0 12px rgba(244, 208, 63, 0.35));
+}
+
+.contact-text {
+    max-width: 520px;
+    color: rgba(240, 248, 255, 0.8);
+    line-height: 1.7;
+}
+
+.contact-email {
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 3.5vw, 1.6rem);
+    color: var(--sand-color);
+    text-decoration: none;
+    text-shadow: 0 0 18px rgba(244, 208, 63, 0.3);
+    word-break: break-all;
+    transition: var(--transition-base);
+}
+
+.contact-email:hover {
+    text-shadow: 0 0 25px rgba(244, 208, 63, 0.6);
+}
+
+.contact-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Retour visuel quand l'adresse a été copiée */
+.copy-email-btn.copied {
+    background-color: rgba(50, 205, 50, 0.18);
+    border-color: rgba(50, 205, 50, 0.6);
+}

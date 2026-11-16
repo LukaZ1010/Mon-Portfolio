@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 8. Initialiser le monstre caché des abysses (accueil)
     initDeepMonster();
+
+    // 9. Bouton "Copier l'adresse" de la section contact
+    initCopyEmail();
 });
 
 /* --------------------------------------------------------------------------
@@ -528,5 +531,31 @@ function initDeepMonster() {
         lastY = -9999;
         monster.style.setProperty('--mx', '-9999px');
         monster.style.setProperty('--my', '-9999px');
+    });
+}
+
+/* --------------------------------------------------------------------------
+   10. CONTACT : COPIER L'ADRESSE EMAIL
+   -------------------------------------------------------------------------- */
+function initCopyEmail() {
+    const btn = document.querySelector('.copy-email-btn');
+    if (!btn) return;
+    const originalText = btn.textContent;
+
+    btn.addEventListener('click', async () => {
+        const email = btn.dataset.email;
+        try {
+            await navigator.clipboard.writeText(email);
+            btn.textContent = 'Adresse copiée ✓';
+            btn.classList.add('copied');
+        } catch (err) {
+            // Si le presse-papiers est bloqué (ex : fichier ouvert en local), on ouvre la messagerie
+            window.location.href = `mailto:${email}`;
+            return;
+        }
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove('copied');
+        }, 2000);
     });
 }
