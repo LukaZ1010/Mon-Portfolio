@@ -1736,3 +1736,378 @@ h1, h2, h3, h4 {
         font-size: 1.5rem;
     }
 }
+
+/* --- VEILLE TECHNOLOGIQUE : 3 SUJETS DÉTAILLÉS --- */
+.veille-summary {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 2.5rem;
+}
+
+.veille-summary a {
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    padding: 0.45rem 1.1rem;
+    border-radius: 30px;
+    transition: var(--transition-base);
+}
+
+.veille-summary a:hover {
+    color: var(--sea-deep-color);
+    background: var(--sand-color);
+    border-color: var(--sand-color);
+    box-shadow: 0 0 15px rgba(244, 208, 63, 0.4);
+}
+
+.veille-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+    text-align: left;
+}
+
+.veille-topic {
+    background: rgba(0, 10, 20, 0.4);
+    border: 1.5px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    transition: var(--transition-base);
+    scroll-margin-top: 110px;
+}
+
+.veille-topic:hover {
+    border-color: rgba(244, 208, 63, 0.25);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.veille-topic-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.veille-topic-icon {
+    font-size: 1.8rem;
+    filter: drop-shadow(0 0 8px rgba(244, 208, 63, 0.35));
+}
+
+.veille-topic h3 {
+    font-size: 1.4rem;
+    color: white;
+    line-height: 1.3;
+}
+
+.veille-topic .veille-intro {
+    color: rgba(240, 248, 255, 0.8);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin-bottom: 1.6rem;
+}
+
+.veille-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.veille-stat {
+    background: rgba(0, 18, 32, 0.6);
+    border: 1.5px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.2rem;
+    text-align: center;
+}
+
+.veille-stat-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    color: var(--sand-color);
+    text-shadow: 0 0 15px rgba(244, 208, 63, 0.3);
+    line-height: 1.1;
+}
+
+.veille-stat-label {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: rgba(240, 248, 255, 0.7);
+    line-height: 1.4;
+}
+
+.veille-sources {
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.06);
+}
+
+.veille-sources h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.8rem;
+}
+
+.veille-sources ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.veille-sources a {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    padding: 0.35rem 0.9rem;
+    border-radius: 30px;
+    transition: var(--transition-base);
+}
+
+.veille-sources a::after {
+    content: " ↗";
+    color: var(--sand-color);
+}
+
+.veille-sources a:hover {
+    color: var(--sand-color);
+    border-color: var(--sand-color);
+    transform: translateY(-2px);
+}
+
+.veille-method {
+    margin-top: 2.2rem;
+    text-align: left;
+}
+
+.veille-method-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .veille-method-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .veille-topic {
+        padding: 1.6rem 1.3rem;
+    }
+    .veille-topic h3 {
+        font-size: 1.2rem;
+    }
+}
+
+/* --- CURSEUR LUMINEUX (LAMPE DES PROFONDEURS) --- */
+/* Actif uniquement sur ordinateur (souris) : la classe est ajoutée par le JS */
+.has-cursor-light,
+.has-cursor-light a,
+.has-cursor-light button,
+.has-cursor-light .clickable-card,
+.has-cursor-light .gallery-item {
+    cursor: none;
+}
+
+.cursor-dot,
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    will-change: transform;
+}
+
+/* Petit point lumineux = la position exacte de la souris */
+.cursor-dot {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    background: var(--sand-color);
+    box-shadow: 0 0 10px 2px rgba(244, 208, 63, 0.7);
+    z-index: 10003;
+    transition: opacity 0.3s ease, width 0.25s ease, height 0.25s ease, margin 0.25s ease, background 0.25s ease;
+}
+
+/* Halo qui éclaire doucement les profondeurs */
+.cursor-glow {
+    width: 420px;
+    height: 420px;
+    margin: -210px 0 0 -210px;
+    background: radial-gradient(circle,
+        rgba(147, 220, 255, 0.10) 0%,
+        rgba(244, 208, 63, 0.05) 30%,
+        rgba(0, 135, 186, 0) 70%);
+    mix-blend-mode: screen;
+    z-index: 9998;
+}
+
+.cursor-visible .cursor-dot { opacity: 1; }
+.cursor-visible .cursor-glow { opacity: 1; }
+
+/* Au survol d'un élément cliquable : le point devient un anneau */
+.cursor-hover .cursor-dot {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    background: rgba(244, 208, 63, 0.12);
+    border: 1.5px solid var(--sand-color);
+}
+
+/* Dans le ciel (haut de l'accueil), pas besoin de lampe */
+.cursor-in-sky .cursor-glow { opacity: 0; }
+
+/* --- ABYSSES : MONSTRE MARIN GÉANT CACHÉ (BAS DE L'ACCUEIL) --- */
+/* Le fond marin est agrandi pour accueillir le monstre derrière la maison ananas */
+.page-index .seabed {
+    height: 780px;
+}
+
+.abyss {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    contain: layout paint; /* Optimisation : isole les repeints du monstre du reste de la page */
+}
+
+/* Conteneur immobile : jamais plus large que l'écran, donc jamais coupé sur les côtés */
+.monster-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    width: min(1150px, 96vw);
+    aspect-ratio: 1488 / 912;
+    transform: translateX(-50%);
+}
+
+/* Invisible par défaut : seule la lumière de la souris (masque radial) le révèle.
+   Le masque est sur ce bloc immobile : il n'a besoin d'être recalculé que quand la souris bouge. */
+.deep-monster {
+    width: 100%;
+    height: 100%;
+    --mx: -9999px;
+    --my: -9999px;
+    -webkit-mask-image: radial-gradient(circle 240px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0.25) 65%, transparent 100%);
+    mask-image: radial-gradient(circle 240px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0.25) 65%, transparent 100%);
+    /* Optimisation : l'ancien filter: drop-shadow() a été retiré, l'ombre est déjà intégrée dans l'image */
+}
+
+/* L'image du monstre respire lentement (transform = animation gérée par la carte graphique) */
+.monster-body {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    animation: monsterBreath 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes monsterBreath {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-14px) scale(1.02); }
+}
+
+/* Petite lumière du leurre, toujours visible dans l'obscurité.
+   Elle suit la respiration du monstre (translate) en plus de son propre clignotement (transform). */
+.lure-light {
+    position: absolute;
+    left: 40.3%;
+    top: 7.6%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #bfefff 40%, rgba(120, 210, 255, 0) 75%);
+    box-shadow: 0 0 30px 10px rgba(140, 215, 255, 0.3);
+    animation: lurePulse 2.8s ease-in-out infinite, lureBreath 7s ease-in-out infinite;
+}
+
+@keyframes lurePulse {
+    0%, 100% { opacity: 0.5; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes lureBreath {
+    0%, 100% { translate: 0 0; }
+    50% { translate: -2px -20px; }
+}
+
+/* Sur mobile (pas de souris) : on laisse deviner sa silhouette */
+@media (hover: none), (pointer: coarse) {
+    .deep-monster {
+        -webkit-mask-image: none;
+        mask-image: none;
+        opacity: 0.3;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-index .seabed { height: 560px; }
+}
+
+/* ==========================================================================
+   OPTIMISATIONS DE PERFORMANCE
+   ========================================================================== */
+
+/* Les poissons se déplacent avec transform (carte graphique) au lieu de left/top (recalcul de mise en page) */
+.fish {
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+/* Le halo de la souris : plus de mix-blend-mode (très coûteux, il forçait le navigateur
+   à recalculer le mélange de toute la page à chaque mouvement). Couleurs ajustées pour un rendu proche. */
+.cursor-glow {
+    mix-blend-mode: normal;
+    background: radial-gradient(circle,
+        rgba(147, 220, 255, 0.08) 0%,
+        rgba(244, 208, 63, 0.04) 30%,
+        rgba(0, 135, 186, 0) 70%);
+}
+
+/* Les éléments animés en continu sont placés sur leur propre calque graphique */
+.clouds,
+.portfolio-title,
+.seaweed,
+.cursor-dot,
+.cursor-glow {
+    will-change: transform;
+}
+
+/* Les grands blocs flous (backdrop-filter) ne repeignent que leur propre zone
+   (pas sur le header : cela casserait le menu mobile qui en sort) */
+.content-block,
+.page-section,
+.footer {
+    contain: paint;
+}
+
+/* Si l'utilisateur a demandé moins d'animations dans son système, on calme tout */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

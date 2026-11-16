@@ -20,6 +20,12 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // 6. Initialiser la lightbox de la galerie d'images
     initLightbox();
+
+    // 7. Initialiser le curseur lumineux (lampe des profondeurs)
+    initCursorLight();
+
+    // 8. Initialiser le monstre caché des abysses (accueil)
+    initDeepMonster();
 });
 
 /* --------------------------------------------------------------------------
@@ -49,15 +55,17 @@ function initNavigation() {
     // Gestion du header transparent/flouté sur la page d'accueil
     const isIndex = document.body.classList.contains('page-index');
     if (isIndex) {
+        // Optimisation : on ne modifie la classe que si l'état change vraiment
+        let isTop = null;
         const handleScroll = () => {
-            if (window.scrollY > 80) {
-                document.body.classList.remove('page-index-top');
-            } else {
-                document.body.classList.add('page-index-top');
+            const nowTop = window.scrollY <= 80;
+            if (nowTop !== isTop) {
+                isTop = nowTop;
+                document.body.classList.toggle('page-index-top', nowTop);
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll(); // Appel initial
     }
 }
@@ -118,6 +126,9 @@ function initBubbles() {
 
 /* --------------------------------------------------------------------------
    3. POISSONS INTERACTIFS (FISH FLOW)
+   Optimisé : les poissons bougent avec transform (géré par la carte graphique)
+   au lieu de left/top, le nombre de poissons est plafonné et rien n'est créé
+   quand l'onglet n'est pas visible.
    -------------------------------------------------------------------------- */
 function initFish() {
     const container = document.getElementById('fish-container');
@@ -125,18 +136,22 @@ function initFish() {
 
     // Palette de couleurs éclatantes des poissons d'Antigravity
     const colors = ['#FFD700', '#FF6347', '#00CED1', '#FF69B4', '#32CD32', '#FFA500', '#FF4500', '#93C5FD'];
-    
+    const MAX_FISH = 14; // Plafond de poissons affichés en même temps
+
     function createFish() {
+        // Pas de nouveau poisson si l'onglet est caché ou s'il y en a déjà assez
+        if (document.hidden || container.childElementCount >= MAX_FISH) return;
+
         const fish = document.createElement('div');
         fish.classList.add('fish');
-        
+
         // Paramètres aléatoires
         const top = 5 + Math.random() * 90; // Répartition verticale
         const size = 28 + Math.random() * 42; // Taille du poisson
         const color = colors[Math.floor(Math.random() * colors.length)];
         const duration = 16 + Math.random() * 24; // Temps de traversée
         const direction = Math.random() > 0.5 ? 1 : -1; // Sens 1=droite, -1=gauche
-        
+
         // Code HTML de l'arbre SVG du poisson (Modèle Antigravity)
         fish.innerHTML = `
             <svg viewBox="0 0 100 50" width="${size}" height="${size/2}" style="transform: scaleX(${direction})">
@@ -151,34 +166,38 @@ function initFish() {
                 <path d="M 45 25 Q 55 15, 60 30 Q 50 35, 45 25 Z" fill="rgba(255,255,255,0.35)" />
             </svg>
         `;
-        
-        // Positionnement et transition initiales
+
+        // Positions de départ et d'arrivée en pixels (largeur du conteneur)
+        const width = container.clientWidth;
+        const startX = direction === 1 ? -100 : width + 100;
+        const endX = direction === 1 ? width + 100 : -100;
+
+        // Positionnement initial : la hauteur ne bouge pas, seul transform est animé
         fish.style.top = `${top}%`;
-        fish.style.left = direction === 1 ? '-100px' : '110%';
-        fish.style.transition = `left ${duration}s linear, top 0.4s ease-out, transform 0.4s ease`;
-        
+        fish.style.transform = `translate3d(${startX}px, 0, 0)`;
+        fish.style.transition = `transform ${duration}s linear`;
+
         container.appendChild(fish);
-        
+
         // Lance le déplacement horizontal après l'ajout au DOM
-        setTimeout(() => {
-            fish.style.left = direction === 1 ? '110%' : '-100px';
-        }, 80);
-        
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                fish.style.transform = `translate3d(${endX}px, 0, 0)`;
+            });
+        });
+
         // Evénement interaction : le poisson panique et s'enfuit au survol !
         fish.addEventListener('mouseenter', () => {
-            const currentTop = parseFloat(fish.style.top);
-            // Décalage vertical brusque
-            fish.style.top = `${currentTop + (Math.random() > 0.5 ? 12 : -12)}%`;
-            // Accélération vers le bord de l'écran
-            const endLeft = direction === 1 ? window.innerWidth + 250 : -250;
-            fish.style.left = `${endLeft}px`;
-            // Raccourcir le temps de trajet
-            fish.style.transitionDuration = `${duration / 5}s`;
+            // Décalage vertical brusque + accélération vers le bord de l'écran
+            const dy = (Math.random() > 0.5 ? 1 : -1) * container.clientHeight * 0.12;
+            const fleeX = direction === 1 ? width + 250 : -250;
+            fish.style.transition = `transform ${duration / 5}s ease-in`;
+            fish.style.transform = `translate3d(${fleeX}px, ${dy}px, 0)`;
             // Rotation de panique du SVG
             const rotationDegree = direction * 25;
             fish.querySelector('svg').style.transform = `scaleX(${direction}) rotate(${rotationDegree}deg)`;
-        });
-        
+        }, { once: true });
+
         // Auto-destruction une fois sorti de l'écran
         setTimeout(() => {
             if (fish.parentNode) {
@@ -186,13 +205,13 @@ function initFish() {
             }
         }, duration * 1000);
     }
-    
+
     // Générer un groupe de poissons au chargement initial
     const initialFishCount = 12;
     for (let i = 0; i < initialFishCount; i++) {
         setTimeout(createFish, Math.random() * 7000);
     }
-    
+
     // Boucle de spawn continu
     setInterval(createFish, 4000);
 }
@@ -388,5 +407,126 @@ function initLightbox() {
         } else if (e.key === 'ArrowRight') {
             showNextImage();
         }
+    });
+}
+
+/* --------------------------------------------------------------------------
+   8. CURSEUR LUMINEUX (LAMPE DES PROFONDEURS)
+   Optimisé : une seule mise à jour par image (requestAnimationFrame) et les
+   classes du <body> ne changent que si l'état change (évite de recalculer
+   le style de toute la page à chaque pixel de mouvement).
+   -------------------------------------------------------------------------- */
+function initCursorLight() {
+    // Uniquement sur ordinateur avec une vraie souris, et si l'utilisateur accepte les animations
+    const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!hasMouse || reduceMotion) return;
+
+    const body = document.body;
+    const dot = document.createElement('div');
+    const glow = document.createElement('div');
+    dot.className = 'cursor-dot';
+    glow.className = 'cursor-glow';
+    body.appendChild(glow);
+    body.appendChild(dot);
+    body.classList.add('has-cursor-light');
+
+    const clickable = 'a, button, .clickable-card, .gallery-item, .filter-btn, [role="button"]';
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let target = null;
+    let scheduled = false;
+    // Mémorise l'état actuel pour ne toucher au DOM que si nécessaire
+    const state = { visible: false, hover: false, sky: false };
+
+    function setClass(name, key, value) {
+        if (state[key] !== value) {
+            state[key] = value;
+            body.classList.toggle(name, value);
+        }
+    }
+
+    function render() {
+        scheduled = false;
+        // Le point et le halo suivent la souris instantanément
+        const pos = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+        dot.style.transform = pos;
+        glow.style.transform = pos;
+
+        setClass('cursor-visible', 'visible', true);
+        // Effet anneau sur les éléments cliquables
+        setClass('cursor-hover', 'hover', !!(target && target.closest(clickable)));
+        // Pas de halo dans le ciel de la page d'accueil
+        setClass('cursor-in-sky', 'sky', !!(target && target.closest('.hero-section .sky')));
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        target = e.target;
+        if (!scheduled) {
+            scheduled = true;
+            requestAnimationFrame(render);
+        }
+    }, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => setClass('cursor-visible', 'visible', false));
+    document.documentElement.addEventListener('mouseenter', () => setClass('cursor-visible', 'visible', true));
+}
+
+/* --------------------------------------------------------------------------
+   9. MONSTRE DES ABYSSES : RÉVÉLÉ PAR LA LUMIÈRE DE LA SOURIS
+   Optimisé : le masque n'est recalculé que lorsque la souris bouge ou que la
+   page défile, et seulement quand le fond marin est visible à l'écran.
+   -------------------------------------------------------------------------- */
+function initDeepMonster() {
+    const monster = document.querySelector('.deep-monster');
+    if (!monster) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    let lastX = -9999;
+    let lastY = -9999;
+    let isVisible = false;
+    let scheduled = false;
+
+    // Place le centre du masque lumineux sous la souris (coordonnées relatives au monstre)
+    function updateLight() {
+        scheduled = false;
+        if (!isVisible) return;
+        const rect = monster.getBoundingClientRect();
+        monster.style.setProperty('--mx', `${lastX - rect.left}px`);
+        monster.style.setProperty('--my', `${lastY - rect.top}px`);
+    }
+
+    // Regroupe les mises à jour : une seule par image affichée
+    function requestUpdate() {
+        if (isVisible && !scheduled) {
+            scheduled = true;
+            requestAnimationFrame(updateLight);
+        }
+    }
+
+    // Ne travaille que lorsque le fond marin est à l'écran
+    const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        requestUpdate();
+    });
+    observer.observe(monster);
+
+    document.addEventListener('mousemove', (e) => {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        requestUpdate();
+    }, { passive: true });
+
+    // Quand on scrolle sans bouger la souris, la lumière doit rester au bon endroit
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+        lastX = -9999;
+        lastY = -9999;
+        monster.style.setProperty('--mx', '-9999px');
+        monster.style.setProperty('--my', '-9999px');
     });
 }

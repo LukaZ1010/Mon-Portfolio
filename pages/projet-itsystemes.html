@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pages web IT SYSTEMES - Intégration Webflow réalisée en stage par Luka Zdravkovic.">
+    <title>Luka Zdravkovic | Pages web IT SYSTEMES - Projet BTS SIO</title>
+    
+    <!-- Polices Google DynaPuff et Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../img/favicon-64.png">
+    
+    <!-- CSS Unifié Thème Antigravity (Relatif parent) -->
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body class="page-subpage">
+
+    <!-- Transition de plongée sous-marine -->
+    <div id="bubble-overlay"></div>
+
+    <!-- En-tête / Barre de navigation Sticky Glassmorphism -->
+    <header class="header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-accent">&lt;</span>Luka.Z<span class="logo-accent"> /&gt;</span>
+                <span class="logo-sub">BTS SIO SLAM</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="../index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="synthese.html" class="nav-link">Synthèse SLAM</a></li>
+                    <li><a href="experience.html" class="nav-link">Stage IT SYSTEME</a></li>
+                    <li><a href="projets.html" class="nav-link active">Projets</a></li>
+                    <li><a href="veille.html" class="nav-link">Veille Tech</a></li>
+                </ul>
+            </nav>
+
+            <!-- Indicateur de l'école IPSSI -->
+            <div class="school-badge">
+                <span class="badge-dot"></span>
+                <span>IPSSI Paris</span>
+            </div>
+
+            <!-- Menu Hamburger Mobile -->
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Zone principale contenant les détails du projet -->
+    <main class="main-content">
+        <!-- Conteneur pour les poissons interactifs (JS) -->
+        <div id="fish-container"></div>
+
+        <!-- ================= SECTION : DÉTAIL PROJET IT SYSTEMES ================= -->
+        <section id="projet-detail" class="page-section">
+            <div class="section-header">
+                <a href="projets.html" class="real-link" style="display: inline-block; margin-bottom: 15px;">← Retour aux projets</a>
+                <span class="section-tag" style="display: block; width: max-content; margin-left: auto; margin-right: auto;">Stage IT SYSTEMES (Webflow)</span>
+                <h2>Pages web IT SYSTEMES</h2>
+                <p class="section-desc" style="margin-left: auto; margin-right: auto;">Conception et intégration de nouvelles pages pour le site officiel d'IT SYSTEMES, éditeur de logiciels métiers sur mesure, réalisées sous Webflow pendant mon stage.</p>
+            </div>
+
+            <div class="experience-card" style="text-align: left;">
+                <p class="card-explanation">
+                    J'ai réalisé des pages de présentation de l'offre d'IT SYSTEMES, comme « Qu'est-ce qu'un logiciel métier sur mesure ? » ou les pages sectorielles (Avocats / Juridique, Architecte...). Elles expliquent l'approche de l'entreprise, l'<strong>hyperdéveloppement</strong>, qui s'appuie sur l'IA pour rendre le logiciel sur mesure accessible aux PME. Chaque page reprend la charte graphique sombre du site et ses composants communs.
+                </p>
+
+                <div class="project-details">
+                    <!-- Colonne 1 : Structure Webflow -->
+                    <div class="project-detail-column">
+                        <h4>Structure & Composants Webflow</h4>
+                        <ul class="clean-bullet-list">
+                            <li><strong>Composants réutilisables :</strong> Header (Navbar + bandeau Cookies), bouton d'appel « sticky » et formulaire de pied de page partagés sur toutes les pages, pour qu'une modification se répercute partout.</li>
+                            <li><strong>Hiérarchie sémantique :</strong> Page Wrapper → Main → Sections → Container, avec une grille de 12 colonnes et des Flex Blocks pour aligner icônes, titres H1 et blocs de texte riche.</li>
+                            <li><strong>Sections variées :</strong> Alternance de sections de contenu et de sections à fond dégradé (« Blue Radial ») pour rythmer la lecture.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Colonne 2 : Style & Responsive -->
+                    <div class="project-detail-column">
+                        <h4>Style, Responsive & Contenu</h4>
+                        <ul class="clean-bullet-list">
+                            <li><strong>Classes combinées :</strong> Réutilisation des classes globales du site (marges, couleurs, tailles d'icônes) pour garder une cohérence visuelle sans dupliquer le CSS.</li>
+                            <li><strong>Lisibilité :</strong> Largeur maximale des blocs de texte (650 px) et centrage automatique pour un confort de lecture optimal.</li>
+                            <li><strong>Responsive :</strong> Adaptation des grilles et des colonnes pour tablette et mobile via les points de rupture de Webflow.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-techs" style="margin-top: 1.5rem; border-top: 1.5px solid rgba(255,255,255,0.06); padding-top: 1.5rem; margin-bottom: 1.5rem;">
+                    <span class="tech-badge">Webflow</span>
+                    <span class="tech-badge">HTML5 / CSS3</span>
+                    <span class="tech-badge">Composants & Symboles</span>
+                    <span class="tech-badge">Grille 12 colonnes</span>
+                    <span class="tech-badge">Flexbox</span>
+                    <span class="tech-badge">Responsive Design</span>
+                </div>
+
+                <!-- Galerie d'images -->
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--sand-color); text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.8px;">Aperçu du travail sous Webflow</h4>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="../img/itsystemes_page.jpg" alt="Page « Qu'est-ce qu'un logiciel métier sur mesure ? » en édition sous Webflow">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../img/itsystemes_header.jpg" alt="Composant Header d'IT SYSTEMES (Navbar et Cookies)">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../img/itsystemes_navigator.jpg" alt="Structure d'une page dans le Navigator Webflow">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>Luka Zdravkovic</p>
+            <div class="social-links">
+                <a href="https://github.com/LukaZ1010" target="_blank" class="social-link-item" aria-label="GitHub de Luka">GitHub</a>
+                <a href="https://www.linkedin.com/in/luka-zdravkovic-32a90b304?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-link-item" aria-label="LinkedIn de Luka">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de logique unifiée (Relatif parent) -->
+    <script src="../js/portfolio.js"></script>
+</body>
+</html>

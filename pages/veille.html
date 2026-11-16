@@ -9,10 +9,10 @@
     <!-- Polices Google DynaPuff et Nunito -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Nunito:wght@400;700;900&swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <link rel="icon" type="image/png" href="../img/favicon-64.png">
     
     <!-- CSS Unifié Thème Antigravity (Relatif parent) -->
     <link rel="stylesheet" href="../css/portfolio.css">
@@ -63,31 +63,217 @@
         <!-- ================= SECTION 5 : VEILLE TECHNOLOGIQUE ================= -->
         <section id="veille" class="page-section">
             <div class="section-header">
-                <span class="section-tag">Veille Technologique</span>
+                <span class="section-tag">Veille Technologique · Mise à jour novembre 2026</span>
                 <h2>Veille Technologique</h2>
-                <p class="section-desc">Méthodologie et suivi des innovations pour rester à jour sur les technologies émergentes.</p>
+                <p class="section-desc">Trois sujets que je suis pour rester à jour en tant que futur développeur : l'IA qui change notre façon de coder, la cybersécurité qui protège nos applications, et l'ordinateur quantique qui pourrait tout bouleverser.</p>
             </div>
 
-            <div class="veille-container">
-                
-                <!-- Sujet de veille -->
-                <div class="veille-block">
-                    <h3>Sujet : L'impact des IA Génératives sur le développement logiciel et les outils d'intégration d'Adobe</h3>
-                    <p>
-                        Ma veille se concentre sur l'intégration de l'Intelligence Artificielle générative (comme <strong>Gemini</strong>, <strong>Claude</strong>, <strong>Antigravity</strong>, <strong>ChatGPT</strong> et <strong>Codex</strong>) dans les processus de codage, de génération de code source et d'automatisation des flux créatifs d'<strong>Adobe</strong> (Adobe Firefly, Photoshop APIs).
-                    </p>
-                </div>
+            <!-- Sommaire rapide -->
+            <nav class="veille-summary" aria-label="Sujets de veille">
+                <a href="#veille-ia">🤖 IA & Développement</a>
+                <a href="#veille-cyber">🛡️ Cybersécurité applicative</a>
+                <a href="#veille-quantique">⚛️ Informatique quantique</a>
+            </nav>
 
-                <!-- Méthodologie -->
-                <div class="veille-block">
-                    <h3>Méthodologie & Sources de confiance</h3>
-                    <ul class="clean-bullet-list">
-                        <li><strong>Outils d'agrégation :</strong> Utilisation de Feedly pour regrouper et trier les flux RSS par thématiques (IA générative et design d'interface).</li>
-                        <li><strong>Sources Éditeurs & Techs :</strong> Suivi quotidien des blogs officiels d'Adobe (Adobe Tech Blog), d'OpenAI Developer (ChatGPT/Codex), Google DeepMind (Gemini/Antigravity) et Anthropic (Claude).</li>
-                        <li><strong>Communautés et Portails de Référence :</strong> Lecture d'articles et de retours d'expérience sur Dev.to, Medium (sections IA & Design) et Smashing Magazine pour l'intégration UI/UX automatisée.</li>
-                    </ul>
+            <div class="veille-topics">
+
+                <!-- ===== SUJET 1 : IA ===== -->
+                <article id="veille-ia" class="veille-topic">
+                    <div class="veille-topic-header">
+                        <span class="card-number">Veille 1</span>
+                        <span class="veille-topic-icon">🤖</span>
+                        <h3>L'IA générative dans le développement logiciel</h3>
+                    </div>
+                    <p class="veille-intro">
+                        Les assistants de code (ChatGPT, Claude, Gemini, Copilot) et les éditeurs « IA » comme Cursor ou Claude Code changent la façon d'écrire du code. Je suis leur adoption réelle chez les développeurs, mais aussi leurs limites : la confiance dans le code généré baisse alors que l'usage augmente.
+                    </p>
+
+                    <div class="veille-stats">
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">84 %</span>
+                            <span class="veille-stat-label">des développeurs utilisent ou vont utiliser l'IA (76 % en 2024)</span>
+                        </div>
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">51 %</span>
+                            <span class="veille-stat-label">des développeurs pros s'en servent tous les jours</span>
+                        </div>
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">33 %</span>
+                            <span class="veille-stat-label">seulement font confiance à la précision du code généré (43 % en 2024)</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="project-detail-column">
+                            <h4>Faits marquants</h4>
+                            <ul class="clean-bullet-list">
+                                <li><strong>Enquête Stack Overflow 2025 :</strong> plus de 49 000 développeurs interrogés ; davantage de développeurs se méfient de la précision de l'IA (46 %) qu'ils ne lui font confiance.</li>
+                                <li><strong>Le code « presque juste » :</strong> la première frustration citée est une réponse IA presque correcte, qu'il faut ensuite déboguer.</li>
+                                <li><strong>Nouveaux outils :</strong> les éditeurs pensés pour l'IA arrivent : Cursor (18 % d'utilisation), Claude Code (10 %), Windsurf (5 %).</li>
+                            </ul>
+                        </div>
+                        <div class="project-detail-column">
+                            <h4>Ce que j'en retiens</h4>
+                            <ul class="clean-bullet-list">
+                                <li><strong>Un assistant, pas un remplaçant :</strong> l'IA accélère l'écriture, mais il faut comprendre et relire chaque ligne produite.</li>
+                                <li><strong>Utile pour apprendre :</strong> je l'utilise pour expliquer une erreur ou découvrir une techno (React, Node.js), en vérifiant dans la documentation officielle.</li>
+                                <li><strong>Lien avec mon stage :</strong> IT SYSTEMES s'appuie sur l'IA (« hyperdéveloppement ») pour rendre le logiciel sur mesure accessible aux PME.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="veille-sources">
+                        <h4>Sources</h4>
+                        <ul>
+                            <li><a href="https://survey.stackoverflow.co/2025/ai" target="_blank" rel="noopener">Stack Overflow Developer Survey 2025 – IA</a></li>
+                            <li><a href="https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/" target="_blank" rel="noopener">Communiqué Stack Overflow</a></li>
+                            <li><a href="https://www.infoworld.com/article/4031673/" target="_blank" rel="noopener">InfoWorld</a></li>
+                            <li><a href="https://venturebeat.com/technology/stack-overflow-data-reveals-the-hidden-productivity-tax-of-almost-right-ai-code" target="_blank" rel="noopener">VentureBeat</a></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- ===== SUJET 2 : CYBERSÉCURITÉ ===== -->
+                <article id="veille-cyber" class="veille-topic">
+                    <div class="veille-topic-header">
+                        <span class="card-number">Veille 2</span>
+                        <span class="veille-topic-icon">🛡️</span>
+                        <h3>La sécurité des applications web : OWASP Top 10:2025 et Cyber Resilience Act</h3>
+                    </div>
+                    <p class="veille-intro">
+                        La sécurité ne se limite plus à « écrire du code sans faille » : les dépendances (paquets npm, Composer), les configurations et la manière de gérer les erreurs comptent autant. Je suis le classement de référence OWASP et la nouvelle réglementation européenne qui oblige les éditeurs à déclarer leurs failles.
+                    </p>
+
+                    <div class="veille-stats">
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">2</span>
+                            <span class="veille-stat-label">nouvelles catégories dans l'OWASP Top 10, une première mise à jour depuis 2021</span>
+                        </div>
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">24 h</span>
+                            <span class="veille-stat-label">pour signaler une faille exploitée, depuis le 11 septembre 2026 (CRA)</span>
+                        </div>
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">15 M€</span>
+                            <span class="veille-stat-label">d'amende maximale prévue par le Cyber Resilience Act</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="project-detail-column">
+                            <h4>Faits marquants</h4>
+                            <ul class="clean-bullet-list">
+                                <li><strong>OWASP Top 10:2025 :</strong> présenté en novembre 2025, version finale en janvier 2026. Nouvelles entrées : défaillances de la chaîne d'approvisionnement logicielle (A03) et mauvaise gestion des cas exceptionnels (A10).</li>
+                                <li><strong>Le classement évolue :</strong> le contrôle d'accès défaillant reste n°1, la mauvaise configuration monte de la 5e à la 2e place, l'injection SQL recule.</li>
+                                <li><strong>Cyber Resilience Act (UE 2024/2847) :</strong> les fabricants de logiciels doivent alerter l'ENISA sous 24 h, puis notifier sous 72 h. L'essentiel des autres obligations arrive le 11 décembre 2027.</li>
+                            </ul>
+                        </div>
+                        <div class="project-detail-column">
+                            <h4>Ce que j'en retiens</h4>
+                            <ul class="clean-bullet-list">
+                                <li><strong>Mes bonnes pratiques :</strong> requêtes préparées PDO et hachage bcrypt dans mon e-commerce PHP couvrent l'injection et le stockage des mots de passe.</li>
+                                <li><strong>Surveiller les dépendances :</strong> avec Node.js, j'utilise <code>npm audit</code> et je limite les paquets inutiles (risque « supply chain »).</li>
+                                <li><strong>Gérer les erreurs proprement :</strong> ne jamais afficher de message d'erreur technique à l'utilisateur, et journaliser côté serveur.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="veille-sources">
+                        <h4>Sources</h4>
+                        <ul>
+                            <li><a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10:2025 (officiel)</a></li>
+                            <li><a href="https://blog.qualys.com/qualys-insights/2026/06/15/what-changed-in-owasp-top-10-2025-and-recommendations-for-each-category" target="_blank" rel="noopener">Qualys – Ce qui change</a></li>
+                            <li><a href="https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_fr" target="_blank" rel="noopener">Commission européenne – CRA</a></li>
+                            <li><a href="https://www.solutions-numeriques.com/?p=249890" target="_blank" rel="noopener">Solutions Numériques</a></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- ===== SUJET 3 : INFORMATIQUE QUANTIQUE ===== -->
+                <article id="veille-quantique" class="veille-topic">
+                    <div class="veille-topic-header">
+                        <span class="card-number">Veille 3</span>
+                        <span class="veille-topic-icon">⚛️</span>
+                        <h3>L'informatique quantique : la course aux qubits est lancée</h3>
+                    </div>
+                    <p class="veille-intro">
+                        Un ordinateur classique calcule avec des bits qui valent 0 ou 1. Un ordinateur quantique utilise des <strong>qubits</strong>, qui peuvent être 0 et 1 en même temps : sur certains problèmes, il explore une énorme quantité de possibilités d'un coup. Google, IBM et Microsoft se livrent une course pour construire la première machine vraiment utile, et cela promet de bouleverser la médecine, la chimie... et la sécurité informatique.
+                    </p>
+
+                    <div class="veille-stats">
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">13 000×</span>
+                            <span class="veille-stat-label">plus rapide qu'un supercalculateur : le record de la puce Willow de Google (oct. 2025)</span>
+                        </div>
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">2029</span>
+                            <span class="veille-stat-label">date visée par IBM pour Starling, premier ordinateur quantique « sans erreurs » à grande échelle</span>
+                        </div>
+                        <div class="veille-stat">
+                            <span class="veille-stat-value">2030</span>
+                            <span class="veille-stat-label">l'ANSSI attend des entreprises qu'elles n'achètent plus que des produits « quantum-safe »</span>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <div class="project-detail-column">
+                            <h4>Faits marquants</h4>
+                            <ul class="clean-bullet-list">
+                                <li><strong>Google Quantum Echoes :</strong> publié dans Nature, cet algorithme a battu les supercalculateurs avec un résultat <em>vérifiable</em> (on peut le refaire et obtenir la même réponse). Une première dans l'histoire.</li>
+                                <li><strong>IBM accélère :</strong> nouvelles puces Nighthawk et Loon fin 2025, qui réunissent les briques d'une machine capable de corriger ses propres erreurs.</li>
+                                <li><strong>La menace sur le chiffrement :</strong> une machine assez puissante pourrait casser RSA, qui protège aujourd'hui HTTPS. Le NIST a donc publié en août 2024 les premiers algorithmes « post-quantiques » (ML-KEM, ML-DSA, SLH-DSA).</li>
+                            </ul>
+                        </div>
+                        <div class="project-detail-column">
+                            <h4>Ce que j'en retiens</h4>
+                            <ul class="clean-bullet-list">
+                                <li><strong>Pas pour tout de suite... mais bientôt :</strong> on ne remplacera pas son PC par un ordinateur quantique, il servira à des calculs très spécifiques (molécules, matériaux, optimisation).</li>
+                                <li><strong>« Récolter maintenant, déchiffrer plus tard » :</strong> des pirates stockent déjà des données chiffrées pour les casser dans quelques années. La migration vers la cryptographie post-quantique commence donc dès aujourd'hui.</li>
+                                <li><strong>Lien avec ma veille cyber :</strong> en tant que développeur, je devrai utiliser des bibliothèques et protocoles compatibles post-quantique dans mes futures applications.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="veille-sources">
+                        <h4>Sources</h4>
+                        <ul>
+                            <li><a href="https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/" target="_blank" rel="noopener">Google – Quantum Echoes</a></li>
+                            <li><a href="https://www.sciencenews.org/article/quantum-echoes-google-computer" target="_blank" rel="noopener">Science News</a></li>
+                            <li><a href="https://www.futura-sciences.com/tech/actualites/ordinateur-quantique-temperature-presque-200-fois-plus-froide-espace-profond-ibm-leve-principal-verrou-ordinateur-quantique-137713/" target="_blank" rel="noopener">Futura – IBM Starling</a></li>
+                            <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-compliance-mandate-convergence-2026071/" target="_blank" rel="noopener">Cloud Security Alliance – Post-quantique</a></li>
+                            <li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST – Cryptographie post-quantique</a></li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- ===== MÉTHODOLOGIE ===== -->
+            <div class="veille-block veille-method">
+                <h3>Ma méthodologie de veille</h3>
+                <div class="veille-method-grid">
+                    <div class="project-detail-column">
+                        <h4>Outils</h4>
+                        <ul class="clean-bullet-list">
+                            <li><strong>Feedly :</strong> flux RSS triés par sujet (IA, Sécurité, Quantique).</li>
+                            <li><strong>Alertes Google :</strong> sur « OWASP », « Cyber Resilience Act », « ordinateur quantique ».</li>
+                        </ul>
+                    </div>
+                    <div class="project-detail-column">
+                        <h4>Sources de confiance</h4>
+                        <ul class="clean-bullet-list">
+                            <li><strong>Officielles :</strong> OWASP, ENISA, ANSSI, NIST, Commission européenne, blogs de Google et IBM.</li>
+                            <li><strong>Études & presse tech :</strong> Stack Overflow Survey, InfoWorld, Futura Sciences, Science News, Dev.to.</li>
+                        </ul>
+                    </div>
+                    <div class="project-detail-column">
+                        <h4>Rythme</h4>
+                        <ul class="clean-bullet-list">
+                            <li><strong>Chaque semaine :</strong> lecture des nouveautés et tri des articles utiles.</li>
+                            <li><strong>Chaque mois :</strong> mise à jour de cette page avec les faits importants.</li>
+                        </ul>
+                    </div>
                 </div>
-                
             </div>
         </section>
     </main>
