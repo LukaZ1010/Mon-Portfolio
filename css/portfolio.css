@@ -2167,3 +2167,58 @@ h1, h2, h3, h4 {
     background-color: rgba(50, 205, 50, 0.18);
     border-color: rgba(50, 205, 50, 0.6);
 }
+
+/* --- VEILLE : LIEN VERS L'ACTUALITÉ DU JOUR --- */
+.veille-sources-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+}
+
+.veille-sources-head h4 {
+    margin-bottom: 0;
+}
+
+.veille-sources .veille-live-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: var(--sea-deep-color);
+    background: var(--sand-color);
+    padding: 0.4rem 1rem;
+    border: 1.5px solid var(--sand-color);
+    border-radius: 30px;
+    box-shadow: 0 6px 16px rgba(244, 208, 63, 0.3);
+    transition: var(--transition-base);
+}
+
+.veille-sources .veille-live-link:hover {
+    color: var(--sea-deep-color);
+    border-color: var(--sand-color);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(244, 208, 63, 0.45);
+}
+
+.veille-sources .veille-live-link::after {
+    color: var(--sea-deep-color);
+}
+
+/* Petit point rouge qui pulse, comme un "EN DIRECT" */
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e0322f;
+    animation: livePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+}
